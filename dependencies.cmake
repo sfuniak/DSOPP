@@ -1,4 +1,4 @@
-include(ExternalProject)
+include(cmake/modules/package_target_helpers.cmake)
 
 include(cmake/modules/eigen.cmake)
 include(cmake/modules/sophus.cmake)

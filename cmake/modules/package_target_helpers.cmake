@@ -1,0 +1,21 @@
+function(dsopp_define_interface_target target_name)
+  if(TARGET ${target_name})
+    return()
+  endif()
+
+  add_library(${target_name} INTERFACE IMPORTED GLOBAL)
+  if(ARGN)
+    target_link_libraries(${target_name} INTERFACE ${ARGN})
+  endif()
+endfunction()
+
+function(dsopp_resolve_target out_var)
+  foreach(candidate IN LISTS ARGN)
+    if(TARGET ${candidate})
+      set(${out_var} ${candidate} PARENT_SCOPE)
+      return()
+    endif()
+  endforeach()
+
+  set(${out_var} "" PARENT_SCOPE)
+endfunction()

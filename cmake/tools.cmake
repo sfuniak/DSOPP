@@ -23,9 +23,10 @@ endif()
 #   clang and cmake format   #
 ##############################
 if (CHECK_FORMAT)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_custom_target(
             check_format ALL
-            COMMAND python ${CMAKE_CURRENT_SOURCE_DIR}/tools/run_clang_format.py -r ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/test ${CMAKE_CURRENT_SOURCE_DIR}/pydsopp
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/run_clang_format.py -r ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/test ${CMAKE_CURRENT_SOURCE_DIR}/pydsopp
             COMMAND find ${CMAKE_CURRENT_SOURCE_DIR}/src/ -name CMakeLists.txt | xargs cmake-format --check
             COMMAND find ${CMAKE_CURRENT_SOURCE_DIR}/test/ -name CMakeLists.txt | xargs cmake-format --check
             COMMAND find ${CMAKE_CURRENT_SOURCE_DIR}/pydsopp/ -name CMakeLists.txt | xargs cmake-format --check
