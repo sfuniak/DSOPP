@@ -24,29 +24,6 @@ class PatternPatch {
   /** alias for number of points on the pattern */
   static constexpr int N = Pattern::kSize;
   /**
-   * method to interpolate the pixel patch around the given point
-   * @param point given point
-   * @param grid 2D grid to get interpolated values
-   * @param[out] pixel_patch interpolated pixel patch
-   * */
-  template <typename Grid, typename Scalar, typename ResultScalar = Scalar, int PatternSize = N>
-  static void getIntensities(const Eigen::Vector2<Scalar> &point, const Grid &grid,
-                             Eigen::Vector<ResultScalar, PatternSize> &pixel_patch) {
-    static_assert(PatternSize != N || PatternSize != 1, "Can't evaluate pixel patch size ");
-
-    if constexpr (PatternSize == N) {
-      auto pattern_coordinates =
-          Eigen::Map<Pattern::EigenType>(Pattern::pattern_data).template cast<Scalar>().colwise() + point;
-      for (int idx = 0; idx < N; ++idx) {
-        Eigen::Vector2<Scalar> coord = pattern_coordinates.col(idx);
-        grid.Evaluate(coord(1), coord(0), &pixel_patch(idx));
-      }
-    } else if constexpr (PatternSize == 1) {
-      grid.Evaluate(point(1), point(0), &pixel_patch[0]);
-    }
-  }
-
-  /**
    * method to interpolate the patch around the given point
    * @param point given point
    * @param grid 2D grid to get interpolated values

@@ -19,7 +19,7 @@ using IOSCamera = dsopp::energy::model::IOSCamera;
 using AtanCamera = dsopp::energy::model::AtanCamera;
 using PinholeCamera = dsopp::energy::model::PinholeCamera<Precision>;
 using SimpleRadial = dsopp::energy::model::SimpleRadialCamera<Precision>;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 bool insideImage(Precision x, Precision y, const Eigen::Vector2<Precision> &img_size) {
   if (x < 0 || y < 0) return false;

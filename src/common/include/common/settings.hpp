@@ -12,8 +12,8 @@ using Precision = float;
 #else
 using Precision = double;
 #endif
-constexpr Precision operator"" _p(long double arg) { return static_cast<Precision>(arg); }
-constexpr Precision operator"" _p(unsigned long long arg) { return static_cast<Precision>(arg); }
+constexpr Precision operator""_p(long double arg) { return static_cast<Precision>(arg); }
+constexpr Precision operator""_p(unsigned long long arg) { return static_cast<Precision>(arg); }
 /** Aligned allocator for the current Precision */
 using PrecisionAllocator = Eigen::aligned_allocator<Precision>;
 }  // namespace dsopp

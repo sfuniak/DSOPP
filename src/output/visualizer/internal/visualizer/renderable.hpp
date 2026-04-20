@@ -1,7 +1,7 @@
 #ifndef DSOPP_RENDERABLE_HPP
 #define DSOPP_RENDERABLE_HPP
 namespace pangolin {
-class View;
+struct View;
 }
 namespace dsopp {
 namespace output {

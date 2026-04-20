@@ -2,8 +2,10 @@
 #include "energy/problems/geometric_bundle_adjustment/ceres_geometric_bundle_adjustment.hpp"
 
 #include <ceres/ceres.h>
-#include <ceres/local_parameterization.h>
+#include <ceres/manifold.h>
 #include <ceres/ordered_groups.h>
+#include <ceres/product_manifold.h>
+#include <ceres/sphere_manifold.h>
 #include <ceres/types.h>
 #include <glog/logging.h>
 
@@ -44,8 +46,8 @@ bool CeresGeometricBundleAdjustmentSolver<Model>::solve(std::vector<LocalFrame> 
   problem.AddParameterBlock(local_frames[0].t_agent_world.data(), motion::SE3<double>::num_parameters);
   problem.SetParameterBlockConstant(local_frames[0].t_agent_world.data());
   problem.AddParameterBlock(local_frames[1].t_agent_world.data(), motion::SE3<double>::num_parameters,
-                            new ceres::ProductParameterization(new ceres::EigenQuaternionParameterization(),
-                                                               new ceres::HomogeneousVectorParameterization(3)));
+                            new ceres::ProductManifold<ceres::EigenQuaternionManifold, ceres::SphereManifold<3>>(
+                                ceres::EigenQuaternionManifold{}, ceres::SphereManifold<3>{}));
 
   for (size_t i = 2; i < local_frames.size(); ++i) {
     problem.AddParameterBlock(local_frames[i].t_agent_world.data(), motion::SE3<double>::num_parameters,
@@ -71,7 +73,7 @@ bool CeresGeometricBundleAdjustmentSolver<Model>::solve(std::vector<LocalFrame> 
     problem.SetParameterBlockConstant(camera_intrinsics_.data());
   } else if (!constant_parameters.empty()) {
     problem.AddParameterBlock(camera_intrinsics_.data(), Model::DoF,
-                              new ceres::SubsetParameterization(Model::DoF, constant_parameters));
+                              new ceres::SubsetManifold(Model::DoF, constant_parameters));
   }
 
   typename Model::template CastT<double> camera(image_size_, camera_intrinsics_);

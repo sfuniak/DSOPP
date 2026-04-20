@@ -28,7 +28,7 @@
 using namespace dsopp::sensors;
 using namespace dsopp::sensors::camera_transformers;
 using dsopp::Precision;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 void checkResize(cv::Mat &input, cv::Mat &output, Precision resize_ratio) {
   EXPECT_TRUE(input.type() == output.type());

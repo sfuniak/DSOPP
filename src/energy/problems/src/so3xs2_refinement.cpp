@@ -1,6 +1,8 @@
 
 #include "energy/problems/so3xs2_refinement.hpp"
 
+#include <ceres/product_manifold.h>
+#include <ceres/sphere_manifold.h>
 #include <glog/logging.h>
 #include "energy/problems/cost_functors/sampson_distance_cost.hpp"
 #include "energy/problems/local_parameterization_s2.hpp"
@@ -16,8 +18,9 @@ void refineSO3xS2(typename std::conditional<OPTIMIZE_FOCAL, double &, double>::t
 
   ceres::Problem problem;
   problem.AddParameterBlock(t_t_r.data(), 7,
-                            new ceres::ProductParameterization(new ceres::EigenQuaternionParameterization(),
-                                                               new energy::problem::LocalParameterizationS2()));
+                            new ceres::ProductManifold<ceres::EigenQuaternionManifold,
+                                                       energy::problem::LocalParameterizationS2>(
+                                ceres::EigenQuaternionManifold{}, energy::problem::LocalParameterizationS2{}));
 
   for (size_t i = 0; i < points_target.size(); ++i) {
     auto *cost = new ceres::AutoDiffCostFunction<cost_functors::SampsonErrorCost, 1, 7, 1>(

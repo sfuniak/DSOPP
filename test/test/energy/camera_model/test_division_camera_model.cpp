@@ -7,7 +7,7 @@
 #include <random>
 
 using DivisionModelCamera = dsopp::energy::model::DivisionCameraModel<Precision>;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 class TestDivisionModelCamera : public ::testing::Test {
  public:

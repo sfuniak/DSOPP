@@ -7,7 +7,7 @@
 #include <random>
 
 using SimpleRadialCamera = dsopp::energy::model::SimpleRadialCamera<Precision>;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 class testSimpleRadialCamera : public ::testing::Test {
  public:

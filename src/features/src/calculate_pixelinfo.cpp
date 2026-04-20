@@ -10,12 +10,11 @@
 
 namespace {
 
+#ifdef __AVX2__
 inline bool is_aligned(const void *ptr, std::uintptr_t alignment) noexcept {
   auto iptr = reinterpret_cast<std::uintptr_t>(ptr);
   return !(iptr % alignment);
 }
-
-#ifdef __AVX2__
 
 static inline __m256d calculate_dy(const __m256d &top_row, const __m256d &bot_row, const __m256d &div) {
   // calculate dy
@@ -385,7 +384,7 @@ void calculate_pixelinfo(const T *input, T *output, const int width, const int h
 template <>
 void calculate_pixelinfo<1>(const double *input, double *output, const int width, const int height) {
 #ifdef __AVX2__
-  if (width % 8 == 0 && is_aligned(input, 32), is_aligned(output, 32))
+  if (width % 8 == 0 && is_aligned(input, 32) && is_aligned(output, 32))
     return calculate_pixelinfo_avx2_x1(input, output, width, height);
 #endif
   calculate_pixelinfo_c<1>(input, output, width, height);
@@ -394,7 +393,7 @@ void calculate_pixelinfo<1>(const double *input, double *output, const int width
 template <>
 void calculate_pixelinfo<8>(const double *input, double *output, const int width, const int height) {
 #ifdef __AVX2__
-  if (width % 4 == 0 && is_aligned(input, 32), is_aligned(output, 32))
+  if (width % 4 == 0 && is_aligned(input, 32) && is_aligned(output, 32))
     return calculate_pixelinfo_avx2_x8(input, output, width, height);
 #endif
   calculate_pixelinfo_c<8>(input, output, width, height);

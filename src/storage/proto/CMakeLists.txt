@@ -4,7 +4,8 @@ file(
   "*.proto")
 file(GLOB PROTO_FILES_DEPENDENCIES "${CMAKE_CURRENT_SOURCE_DIR}/schema/*.proto")
 
-find_package(Protobuf REQUIRED)
+set(protobuf_MODULE_COMPATIBLE TRUE CACHE BOOL "" FORCE)
+find_package(Protobuf REQUIRED CONFIG)
 include_directories(${PROTOBUF_INCLUDE_DIRS})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
@@ -15,10 +16,10 @@ set_target_properties(
   proto_storage
   PROPERTIES
     COMPILE_FLAGS
-    "-Wno-sign-conversion -Wno-unused-parameter -Wno-redundant-decls -Wno-conversion"
+    "-Wno-sign-conversion -Wno-unused-parameter -Wno-redundant-decls -Wno-conversion -Wno-nullability-extension -Wno-gcc-compat -Wno-gnu-anonymous-struct -Wno-nested-anon-types -Wno-sign-compare"
 )
 
 add_custom_target(proto_python ALL DEPENDS ${PROTO_PY})
 
-target_link_libraries(proto_storage ${PROTOBUF_LIBRARIES})
+target_link_libraries(proto_storage protobuf::libprotobuf)
 target_include_directories(proto_storage INTERFACE ${CMAKE_CURRENT_BINARY_DIR})

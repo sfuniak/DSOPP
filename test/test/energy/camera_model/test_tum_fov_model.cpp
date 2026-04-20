@@ -7,7 +7,7 @@
 #include <random>
 
 using TUMFovModel = dsopp::energy::model::TUMFovModel<Precision>;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 class testTUMFovModel : public ::testing::Test {
  public:

@@ -57,7 +57,7 @@ void findBest(const std::vector<energy::epipolar_geometry::EpipolarLine::Epipola
     const auto &point = epiline_points[idx];
     Eigen::Matrix<Precision, 2, Pattern::kSize> target_patch;
 
-    bool success = reprojector.template reprojectPattern(reference_patch, point.reference_idepth, target_patch);
+    bool success = reprojector.reprojectPattern(reference_patch, point.reference_idepth, target_patch);
 
     success = success && camera_mask.valid<false>(point.projection);
 

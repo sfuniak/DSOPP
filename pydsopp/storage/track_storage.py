@@ -1,13 +1,9 @@
-import sys, os
-
-sys.path.insert(0, os.path.abspath(os.path.join("${STORAGE_PATH}", "proto")))
-
-import agent_settings_pb2 as agent_settings
-import ecef_poses_pb2 as ecef_poses
-import frame_pb2 as frame
-import gnss_track_pb2 as gnss_track
-import connection_pb2 as connection
-import sanity_check_results_pb2 as sanity_check_results
+from .proto import agent_settings_pb2 as agent_settings
+from .proto import connection_pb2 as connection
+from .proto import ecef_poses_pb2 as ecef_poses
+from .proto import frame_pb2 as frame
+from .proto import gnss_track_pb2 as gnss_track
+from .proto import sanity_check_results_pb2 as sanity_check_results
 
 LONG_UNSIGNED_SIZE = 8
 UNSIGNED_SIZE = 4

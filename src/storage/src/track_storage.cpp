@@ -1,6 +1,7 @@
 #include "storage/track_storage.hpp"
 
 #include <fstream>
+#include <stdexcept>
 #include <vector>
 
 #include "agent/agent_settings.hpp"
@@ -18,7 +19,9 @@ void saveProto(std::ostream &stream, const ProtoMessage &proto_message) {
   unsigned message_size = static_cast<unsigned>(proto_message.ByteSize());
 #endif
   stream.write(reinterpret_cast<char *>(&message_size), sizeof(unsigned));
-  proto_message.SerializeToOstream(&stream);
+  if (!proto_message.SerializeToOstream(&stream)) {
+    throw std::runtime_error("Failed to serialize protobuf message to stream");
+  }
 }
 
 template <class ProtoMessage>

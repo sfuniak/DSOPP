@@ -126,7 +126,7 @@ static void EpipolarLineBenchmark(benchmark::State& state) {
     for (auto& landmark : data.pure_landmarks) {
       auto epiline_builder = energy::epipolar_geometry::EpipolarLineBuilder<Model, SE3>(*data.camera_model, data.t_t_r);
       auto epiline = epiline_builder.buildSegment(landmark->projection(), landmark->idepthMin(), landmark->idepthMax());
-      const auto& epiline_points = epiline.points;
+      auto& epiline_points = epiline.points;
       benchmark::DoNotOptimize(epiline_points);
     }
   }

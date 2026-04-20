@@ -21,7 +21,7 @@ TEST(test_local_parameterization_s2, test_local_parameterization_s2) {
       ASSERT_TRUE(abs(vector_plus_delta.norm() - 1) < 1e-15);
 
       Eigen::Matrix<double, 3, 2, Eigen::RowMajor> jacobian;
-      local_parameterization_s2.ComputeJacobian(vector.data(), jacobian.data());
+      ASSERT_TRUE(local_parameterization_s2.PlusJacobian(vector.data(), jacobian.data()));
 
       delta = Eigen::Vector2<double>::Random() * 1e-5;
       local_parameterization_s2.Plus(vector.data(), delta.data(), vector_plus_delta.data());

@@ -51,7 +51,7 @@ class BundleAdjustmentGeometricCostFunctor {
     Eigen::Vector<T, 2> pixel_projection;
 
     Eigen::Map<Vec<T, residuals_num>> residuals(residuals_ptr);
-    if (model.template project(t_c_w * point_3d, pixel_projection)) {
+    if (model.project(t_c_w * point_3d, pixel_projection)) {
       residuals = pixel_.template cast<T>() - pixel_projection;
     } else {
       residuals.setZero();

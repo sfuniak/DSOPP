@@ -127,8 +127,7 @@ void addFramesToProblem(std::deque<std::unique_ptr<LocalFrame<double, Motion, Mo
       problem.SetParameterBlockConstant(frame.intrinsic_parameters.data());
     } else {
       if (!constant_parameters.empty()) {
-        ceres::LocalParameterization *camera_parameterization =
-            new ceres::SubsetParameterization(Model::DoF, constant_parameters);
+        ceres::Manifold *camera_parameterization = new ceres::SubsetManifold(Model::DoF, constant_parameters);
 
         problem.AddParameterBlock(frame.intrinsic_parameters.data(), Model::DoF, camera_parameterization);
       }

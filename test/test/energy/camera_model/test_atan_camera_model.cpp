@@ -8,7 +8,7 @@
 #include "generic_camera_test.hpp"
 
 using AtanCamera = dsopp::energy::model::AtanCamera;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 class testAtanCamera : public ::testing::Test {
  public:

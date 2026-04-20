@@ -22,7 +22,7 @@
 using Precision = dsopp::Precision;
 using namespace dsopp::energy;
 using namespace dsopp::energy::epipolar_geometry;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 class testEpipolarLine : public ::testing::Test {
  public:

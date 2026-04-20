@@ -34,7 +34,7 @@ bool PureRorationSolver<kRotationNumberOfSamples, Model, Scalar>::solve(
 
   H /= static_cast<Scalar>(reference_bearings.size());
 
-  auto svd = H.jacobiSvd(Eigen::ComputeFullU | Eigen::ComputeFullV);
+  auto svd = H.template jacobiSvd<Eigen::ComputeFullU | Eigen::ComputeFullV>();
 
   H = svd.matrixV() * svd.matrixU().transpose();
 

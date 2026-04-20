@@ -3,7 +3,7 @@
 
 #include "pydsopp/features/extract_tracking_features.hpp"
 
-PYBIND11_MODULE(pydsopp, pydsopp) {
+PYBIND11_MODULE(_pydsopp, pydsopp) {
   pydsopp.doc() = "DSOPP Python binding";
 
   auto features = pydsopp.def_submodule("features", "Features");

@@ -14,7 +14,7 @@
 using Precision = dsopp::Precision;
 using namespace dsopp::energy::motion;
 using JT = ceres::Jet<double, 7>;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 template <Motion Motion>
 struct foo {};

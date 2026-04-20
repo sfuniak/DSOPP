@@ -7,7 +7,7 @@
 #include <random>
 
 using IOSCamera = dsopp::energy::model::IOSCamera;
-using dsopp::operator"" _p;
+using dsopp::operator""_p;
 
 class testIOSCamera : public ::testing::Test {
  public:
