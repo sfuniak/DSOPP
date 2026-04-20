@@ -118,9 +118,6 @@ class PoseAlignerProblem {
     Eigen::Vector<Precision, PatternSize> d_v_idepth;
     Eigen::Matrix<Precision, PatternSize, Motion::Product::DoF> d_v_tTargetReference;
     Eigen::Matrix<Precision, PatternSize, Motion::Product::DoF> d_u_tTargetReference;
-    Eigen::Matrix<Precision, PatternSize, C, PatchStorageOrder<C>> target_patch;
-    Eigen::Vector<Precision, PatternSize * C> d_intensity_u_diag;
-    Eigen::Vector<Precision, PatternSize * C> d_intensity_v_diag;
     Eigen::Matrix<Precision, PatternSize * C, kNumParameters> d_state;
     d_state.setZero();
     if constexpr (OPTIMIZE_AFFINE_BRIGHTNESS) {

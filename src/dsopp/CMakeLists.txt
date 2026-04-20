@@ -15,7 +15,7 @@ target_link_libraries(
           marginalization
           feature_based_slam_tracker
           features
-          yaml-cpp
+          yaml_cpp
           sensors
           sensors_builder
           camera_calibration

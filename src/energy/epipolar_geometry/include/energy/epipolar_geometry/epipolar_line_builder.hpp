@@ -109,7 +109,7 @@ class EpipolarLineBuilder : public EpipolarLineBuilderBase<EpipolarLineBuilder<M
       SearchingPair point = search.front();
       search.pop();
       if (projector.project(point.first, pixel)) {
-        Eigen::Vector2<Precision> init;
+        // Eigen::Vector2<Precision> init;
         success = true;
         starting_point = point.first;
       } else if (point.second > 2 * kDistEps) {

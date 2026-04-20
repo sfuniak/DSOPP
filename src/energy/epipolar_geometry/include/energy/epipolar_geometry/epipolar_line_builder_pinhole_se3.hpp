@@ -108,7 +108,7 @@ bool intersectImageBorders(Eigen::Vector2<Precision> &point_1, Eigen::Vector2<Pr
   // The equation of a straight line passing through the two points (x_1, y_1) and (x_2, y_2)
   // is (y_1 - y_2) * x + (x_2 - x_1) * y + (x_1 * y_2 - x_2 * y_1) = 0
   // canonical equation of a line a * x + b * y + c = 0
-  Eigen::Vector2<Precision> p_start, point_end;
+  // Eigen::Vector2<Precision> p_start, point_end;
   auto a = point_1(1) - point_2(1);
   auto b = point_2(0) - point_1(0);
   auto c = point_1(0) * point_2(1) - point_2(0) * point_1(1);

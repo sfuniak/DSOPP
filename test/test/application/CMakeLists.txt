@@ -1,4 +1,4 @@
-dsopp_add_test(test_config_loader test_config_loader.cpp stdc++fs yaml-cpp
+dsopp_add_test(test_config_loader test_config_loader.cpp stdc++fs yaml_cpp
                dsopp settings)
 
 add_compile_definitions(

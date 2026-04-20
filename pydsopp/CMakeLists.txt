@@ -49,6 +49,7 @@ endforeach()
 foreach(file ${LIST_OF_COPYED_FILES})
   add_custom_command(
     TARGET pydsopp_lib
+    POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/${file}"
             "${CMAKE_CURRENT_BINARY_DIR}/${file}")
 endforeach()

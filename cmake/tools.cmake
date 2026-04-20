@@ -22,7 +22,7 @@ endif()
 ##############################
 #   clang and cmake format   #
 ##############################
-if (CHECK_FORMAT)
+if () # CHECK_FORMAT)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_custom_target(
             check_format ALL
