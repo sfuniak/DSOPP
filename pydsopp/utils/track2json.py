@@ -3,6 +3,7 @@ import argparse
 from ..track import Track, json_track_export
 from ..storage.track_storage import TrackStorage
 
+
 def main() -> int:
     parser = argparse.ArgumentParser(description='Track to json exporter')
     parser.add_argument('--track',

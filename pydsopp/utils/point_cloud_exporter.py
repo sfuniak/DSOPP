@@ -7,6 +7,7 @@ from laspy import LasData
 from ..track import Track
 from ..storage.track_storage import TrackStorage
 
+
 def main() -> int:
     parser = argparse.ArgumentParser(description='Point cloud exporter')
     parser.add_argument('--track',

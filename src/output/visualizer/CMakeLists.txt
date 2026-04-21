@@ -21,8 +21,14 @@ if(VISUALIZATION)
   target_link_libraries(visualizer PUBLIC output_interfaces track_frames
                                           pangolin motion_model time)
   target_link_libraries(visualizer PRIVATE glog track)
-  target_compile_options(visualizer PRIVATE -Wno-gnu-zero-variadic-macro-arguments -Wno-sign-conversion
-                                            -Wno-implicit-int-float-conversion -Wno-gnu-anonymous-struct
-                                            -Wno-nested-anon-types -Wno-float-conversion
-                                            -Wno-implicit-int-conversion -Wno-mismatched-tags)
+  target_compile_options(
+    visualizer
+    PRIVATE -Wno-gnu-zero-variadic-macro-arguments
+            -Wno-sign-conversion
+            -Wno-implicit-int-float-conversion
+            -Wno-gnu-anonymous-struct
+            -Wno-nested-anon-types
+            -Wno-float-conversion
+            -Wno-implicit-int-conversion
+            -Wno-mismatched-tags)
 endif()

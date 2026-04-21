@@ -6,8 +6,7 @@ target_link_libraries(pydsopp PRIVATE features_wrapper)
 
 get_target_property(STORAGE_PATH storage BINARY_DIR)
 
-set(LIST_OF_CONFIGURED_FILES
-    storage/track_storage.py)
+set(LIST_OF_CONFIGURED_FILES storage/track_storage.py)
 set(LIST_OF_COPYED_FILES
     __init__.py
     utils/extract_images.py
@@ -56,10 +55,12 @@ install(TARGETS pydsopp LIBRARY DESTINATION pydsopp)
 
 foreach(file ${LIST_OF_CONFIGURED_FILES})
   get_filename_component(destination "${file}" DIRECTORY)
-  install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${file}" DESTINATION "pydsopp/${destination}")
+  install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${file}"
+          DESTINATION "pydsopp/${destination}")
 endforeach()
 
 foreach(file ${LIST_OF_COPYED_FILES})
   get_filename_component(destination "${file}" DIRECTORY)
-  install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/${file}" DESTINATION "pydsopp/${destination}")
+  install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/${file}"
+          DESTINATION "pydsopp/${destination}")
 endforeach()

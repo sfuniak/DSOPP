@@ -20,11 +20,15 @@ target_link_libraries(
                      output_persistent glog tbb)
 if(VISUALIZATION)
   target_compile_options(
-    dsopp_main PRIVATE -Wno-gnu-zero-variadic-macro-arguments
-                       -Wno-sign-conversion -Wno-implicit-int-float-conversion
-                       -Wno-gnu-anonymous-struct -Wno-nested-anon-types
-                       -Wno-float-conversion -Wno-implicit-int-conversion
-                       -Wno-mismatched-tags)
+    dsopp_main
+    PRIVATE -Wno-gnu-zero-variadic-macro-arguments
+            -Wno-sign-conversion
+            -Wno-implicit-int-float-conversion
+            -Wno-gnu-anonymous-struct
+            -Wno-nested-anon-types
+            -Wno-float-conversion
+            -Wno-implicit-int-conversion
+            -Wno-mismatched-tags)
 endif()
 
 if(VISUALIZATION)
@@ -33,11 +37,15 @@ if(VISUALIZATION)
   target_link_libraries(viewer_main PRIVATE track visualizer application_tools
                                             sensors)
   target_compile_options(
-    viewer_main PRIVATE -Wno-gnu-zero-variadic-macro-arguments
-                        -Wno-sign-conversion -Wno-implicit-int-float-conversion
-                        -Wno-gnu-anonymous-struct -Wno-nested-anon-types
-                        -Wno-float-conversion -Wno-implicit-int-conversion
-                        -Wno-mismatched-tags)
+    viewer_main
+    PRIVATE -Wno-gnu-zero-variadic-macro-arguments
+            -Wno-sign-conversion
+            -Wno-implicit-int-float-conversion
+            -Wno-gnu-anonymous-struct
+            -Wno-nested-anon-types
+            -Wno-float-conversion
+            -Wno-implicit-int-conversion
+            -Wno-mismatched-tags)
 endif()
 #[[contact Roadly INC for this functionality
 

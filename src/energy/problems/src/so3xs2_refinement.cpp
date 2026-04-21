@@ -17,10 +17,10 @@ void refineSO3xS2(typename std::conditional<OPTIMIZE_FOCAL, double &, double>::t
   t_t_r.translation().normalize();
 
   ceres::Problem problem;
-  problem.AddParameterBlock(t_t_r.data(), 7,
-                            new ceres::ProductManifold<ceres::EigenQuaternionManifold,
-                                                       energy::problem::LocalParameterizationS2>(
-                                ceres::EigenQuaternionManifold{}, energy::problem::LocalParameterizationS2{}));
+  problem.AddParameterBlock(
+      t_t_r.data(), 7,
+      new ceres::ProductManifold<ceres::EigenQuaternionManifold, energy::problem::LocalParameterizationS2>(
+          ceres::EigenQuaternionManifold{}, energy::problem::LocalParameterizationS2{}));
 
   for (size_t i = 0; i < points_target.size(); ++i) {
     auto *cost = new ceres::AutoDiffCostFunction<cost_functors::SampsonErrorCost, 1, 7, 1>(

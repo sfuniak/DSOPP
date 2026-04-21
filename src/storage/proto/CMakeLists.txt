@@ -4,7 +4,9 @@ file(
   "*.proto")
 file(GLOB PROTO_FILES_DEPENDENCIES "${CMAKE_CURRENT_SOURCE_DIR}/schema/*.proto")
 
-set(protobuf_MODULE_COMPATIBLE TRUE CACHE BOOL "" FORCE)
+set(protobuf_MODULE_COMPATIBLE
+    TRUE
+    CACHE BOOL "" FORCE)
 find_package(Protobuf REQUIRED CONFIG)
 include_directories(${PROTOBUF_INCLUDE_DIRS})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})

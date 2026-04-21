@@ -6,6 +6,7 @@ from pathlib import Path
 from ..track.track import Track
 from ..storage.track_storage import TrackStorage
 
+
 def main() -> int:
     parser = argparse.ArgumentParser(description='control saving data')
     parser.add_argument('--images',
