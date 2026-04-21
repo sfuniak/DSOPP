@@ -7,7 +7,7 @@ from laspy import LasData
 from ..track import Track
 from ..storage.track_storage import TrackStorage
 
-if __name__ == "__main__":
+def main() -> int:
     parser = argparse.ArgumentParser(description='Point cloud exporter')
     parser.add_argument('--track',
                         dest='track',
@@ -51,11 +51,11 @@ if __name__ == "__main__":
 
     if args.coord_system == 'ecef' and not track.valid_localization:
         print(f"Invalid ecef poses inside {args.track}")
-        exit(1)
+        return 1
 
     if args.color_scheme == 'image_colors' and not track.dumped_images:
         print(f"{args.track} doesn't contain images")
-        exit(1)
+        return 1
 
     if args.color_scheme == 'semantic':
         colors = track.get_semantic_colors()
@@ -152,3 +152,8 @@ if __name__ == "__main__":
         las.relative_baseline = points_data[:, 7]
         las.idepth_variance = points_data[:, 8]
         las.write(args.output)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

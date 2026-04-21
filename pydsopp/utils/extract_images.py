@@ -6,8 +6,7 @@ from pathlib import Path
 from ..track.track import Track
 from ..storage.track_storage import TrackStorage
 
-if __name__ == "__main__":
-
+def main() -> int:
     parser = argparse.ArgumentParser(description='control saving data')
     parser.add_argument('--images',
                         metavar='-pc',
@@ -29,7 +28,7 @@ if __name__ == "__main__":
 
     if not track.dumped_images:
         print(f"{args.track} doesn't contain images")
-        exit(1)
+        return 1
 
     path = args.images
     Path(path).mkdir(parents=True, exist_ok=True)
@@ -38,3 +37,8 @@ if __name__ == "__main__":
                                 'Dumping keyframes',
                                 total=len(track.track.frames)):
         cv2.imwrite(f'{path}/{frame_id}.jpg', frame.image())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

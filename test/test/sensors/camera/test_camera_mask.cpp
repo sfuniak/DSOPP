@@ -26,6 +26,7 @@ TEST(trackingFeaturesExtractor, trackingFeaturesExtractor) {
 
   auto provider = std::make_unique<sensors::providers::ImageVideoProvider>(TEST_DATA_DIR "track30seconds/images.mkv",
                                                                            TEST_DATA_DIR "track30seconds/times.csv");
+  provider->convert_to_grayscale();
   cv::Mat pixel_image = provider->nextFrame()->data();
 
   cv::Mat mask = cv::imread(TEST_DATA_DIR "track30seconds/test_mask.png", 0);

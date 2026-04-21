@@ -42,7 +42,7 @@ def sharpness(image):
     return fm
 
 
-if __name__ == "__main__":
+def main() -> int:
     parser = argparse.ArgumentParser(
         description='NERF format dataset exporter')
     parser.add_argument('--track',
@@ -61,7 +61,7 @@ if __name__ == "__main__":
 
     if not track.dumped_images:
         print(f"{args.track} doesn't contain images")
-        exit(1)
+        return 1
 
     image_path = args.output + "/images/"
     Path(image_path).mkdir(parents=True, exist_ok=True)
@@ -125,3 +125,8 @@ if __name__ == "__main__":
     json.dump(transforms_json,
               open(args.output + "/transforms.json", 'w'),
               indent=2)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

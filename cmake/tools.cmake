@@ -22,17 +22,49 @@ endif()
 ##############################
 #   clang and cmake format   #
 ##############################
-if () # CHECK_FORMAT)
-    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+if (CHECK_FORMAT)
+    find_program(UV_EXECUTABLE uv REQUIRED)
+
+    file(
+        GLOB_RECURSE DSOPP_CMAKE_FILES
+        LIST_DIRECTORIES false
+        CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/CMakeLists.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/test/CMakeLists.txt"
+        "${CMAKE_CURRENT_SOURCE_DIR}/pydsopp/CMakeLists.txt")
+
     add_custom_target(
-            check_format ALL
-            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/run_clang_format.py -r ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/test ${CMAKE_CURRENT_SOURCE_DIR}/pydsopp
-            COMMAND find ${CMAKE_CURRENT_SOURCE_DIR}/src/ -name CMakeLists.txt | xargs cmake-format --check
-            COMMAND find ${CMAKE_CURRENT_SOURCE_DIR}/test/ -name CMakeLists.txt | xargs cmake-format --check
-            COMMAND find ${CMAKE_CURRENT_SOURCE_DIR}/pydsopp/ -name CMakeLists.txt | xargs cmake-format --check
-            COMMAND cmake-format --check ${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt
-            COMMAND yapf -d -r ${CMAKE_CURRENT_SOURCE_DIR}/test/pydsopp
-            COMMAND yapf -d -r ${CMAKE_CURRENT_SOURCE_DIR}/pydsopp
+            format_cmake
+            COMMAND
+                ${UV_EXECUTABLE} run --project ${CMAKE_CURRENT_SOURCE_DIR}/tools
+                cmake-format -i ${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt
+                ${DSOPP_CMAKE_FILES}
+            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+            COMMENT "Auto-formatting CMake files via tools/pyproject.toml"
+            VERBATIM
+    )
+
+    add_custom_target(
+            check_format
+            COMMAND
+                ${UV_EXECUTABLE} run --project ${CMAKE_CURRENT_SOURCE_DIR}/tools
+                run-clang-format -r
+                ${CMAKE_CURRENT_SOURCE_DIR}/src
+                ${CMAKE_CURRENT_SOURCE_DIR}/test
+                ${CMAKE_CURRENT_SOURCE_DIR}/pydsopp
+            COMMAND
+                ${UV_EXECUTABLE} run --project ${CMAKE_CURRENT_SOURCE_DIR}/tools
+                cmake-format --check ${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt
+                ${DSOPP_CMAKE_FILES}
+            COMMAND
+                ${UV_EXECUTABLE} run --project ${CMAKE_CURRENT_SOURCE_DIR}/tools
+                yapf -d -r ${CMAKE_CURRENT_SOURCE_DIR}/test/pydsopp
+            COMMAND
+                ${UV_EXECUTABLE} run --project ${CMAKE_CURRENT_SOURCE_DIR}/tools
+                yapf -d -r ${CMAKE_CURRENT_SOURCE_DIR}/pydsopp
+            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+            COMMENT "Checking source formatting via tools/pyproject.toml"
+            VERBATIM
     )
 endif()
 

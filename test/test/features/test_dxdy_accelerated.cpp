@@ -18,7 +18,7 @@ void accelerated_dxdy_test_body() {
   static_assert(height % 8 == 0);
 
   // read an image
-  const cv::Mat initial_image = cv::imread(TEST_DATA_DIR "rotation_pair/img1.png");
+  const cv::Mat initial_image = cv::imread(TEST_DATA_DIR "rotation_pair/img1.png", cv::IMREAD_GRAYSCALE);
   cv::Mat image;
   cv::resize(initial_image, image, cv::Size(width, height));
 

@@ -6,26 +6,33 @@ build-backend = "scikit_build_core.build"
 name = "pydsopp"
 version = "0.0.0"
 description = "Python utilities and bindings for DSOPP"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = [
-  "cmake-format",
-  "conan",
-  "pydot",
-  "pydotplus",
-  "networkx",
-  "gdown",
-  "pyyaml",
+  "numpy",
   "sympy",
   "scipy",
   "opencv-contrib-python",
-  "yapf==0.31.0",
-  "protobuf==3.18.0",
-  "typing_extensions",
-  "dataclasses",
+  "protobuf>=7.34.1",
+  "tqdm",
   "laspy",
-  "clang-format==10.0.1.1",
+]
+
+[project.scripts]
+extract-images = "pydsopp.utils.extract_images:main"
+nerf-exporter = "pydsopp.utils.nerf_exporter:main"
+point-cloud-exporter = "pydsopp.utils.point_cloud_exporter:main"
+track2colmap = "pydsopp.utils.track2colmap:main"
+track2json = "pydsopp.utils.track2json:main"
+
+[project.optional-dependencies]
+performance = [
+  "matplotlib",
+  "pylatex",
 ]
 
 [tool.scikit-build]
 cmake.source-dir = "."
 wheel.packages = []
+build-dir = "build/uv"
+editable.mode = "redirect"
+editable.rebuild = false

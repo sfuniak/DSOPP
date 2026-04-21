@@ -50,13 +50,18 @@ class CameraProvider : public DataProvider {
    */
   const Eigen::Vector2<Precision> &imageSize() { return image_size_; }
 
+  /**
+   * method to set the conversion to grayscale.
+   */
+  void convert_to_grayscale(bool value = true) { convert_to_grayscale_ = value; }
+
  protected:
   /** maximum number of frames. If not greater than zero all frames will be processed */
   const size_t maximum_number_of_frames_ = std::numeric_limits<size_t>::max();
   /** number of frames processed */
   size_t number_of_frames_processed_ = 0;
   /** ``true`` if conversion to grayscale is needed */
-  const bool convert_to_grayscale_;
+  bool convert_to_grayscale_;
   /** size of image that would be provided */
   Eigen::Vector2<Precision> image_size_;
 };

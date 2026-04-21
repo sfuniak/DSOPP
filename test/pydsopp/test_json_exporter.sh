@@ -1,18 +1,17 @@
 #!/bin/bash
 
-rm output_small_track.json
-out_track="$(pwd)/output_small_track.json"
+set -eu
 
-cd ../../
-python3 -m pydsopp.utils.track2json --track ${SMALL_TRACK_BIN} --output $out_track
-stat=$?
-cd -
-if [ "$stat" -ne "0" ]
-then
-  exit 137
+if [ "$#" -ne 2 ]; then
+  echo "usage: $0 <track.bin> <expected.json>" >&2
+  exit 2
 fi
 
-diff ${SMALL_TRACK_JSON} $out_track
-stat=$?
-rm output_small_track.json
-exit $stat
+track_bin="$1"
+track_json="$2"
+out_track="output_small_track.json"
+
+rm -f "$out_track"
+
+uv run track2json --track "$track_bin" --output "$out_track"
+diff "$track_json" "$out_track"

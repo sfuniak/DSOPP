@@ -1,12 +1,16 @@
-import sys, os
+from pathlib import Path
 
-STORAGE_PATH = os.path.dirname(__file__)
-sys.path.insert(
-    0, os.path.abspath(os.path.join(STORAGE_PATH,
-                                    "../../../pydsopp/storage/")))
+from pydsopp.storage import TrackStorage
 
-from track_storage import TrackStorage
 
-track_storage = TrackStorage()
-track_storage.read(os.path.join(STORAGE_PATH, "track.bin"))
-track_storage.save(os.path.join(STORAGE_PATH, "track_python.bin"))
+def main() -> int:
+    storage_path = Path(__file__).resolve().parent
+
+    track_storage = TrackStorage()
+    track_storage.read(str(storage_path / "track.bin"))
+    track_storage.save(str(storage_path / "track_python.bin"))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

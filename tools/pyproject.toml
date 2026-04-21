@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dsopp-tools"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = [
+  "clang-format==10.0.1.1",
+  "cmake-format",
+  "toml",
+  "yapf==0.31.0",
+]
+
+[project.scripts]
+run-clang-format = "run_clang_format:main"
+
+[tool.hatch.build.targets.wheel]
+include = ["run_clang_format.py"]

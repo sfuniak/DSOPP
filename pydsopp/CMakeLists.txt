@@ -4,11 +4,9 @@ pybind11_add_module(pydsopp pydsopp.cpp)
 set_target_properties(pydsopp PROPERTIES OUTPUT_NAME "_pydsopp")
 target_link_libraries(pydsopp PRIVATE features_wrapper)
 
-set(PY_SOPHUS "${sophus_INCLUDE_DIR}/py")
 get_target_property(STORAGE_PATH storage BINARY_DIR)
 
 set(LIST_OF_CONFIGURED_FILES
-    transformations/__sophus_import.py
     storage/track_storage.py)
 set(LIST_OF_COPYED_FILES
     __init__.py
@@ -65,5 +63,3 @@ foreach(file ${LIST_OF_COPYED_FILES})
   get_filename_component(destination "${file}" DIRECTORY)
   install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/${file}" DESTINATION "pydsopp/${destination}")
 endforeach()
-
-install(FILES ${PROTO_PY} DESTINATION pydsopp/storage/proto)

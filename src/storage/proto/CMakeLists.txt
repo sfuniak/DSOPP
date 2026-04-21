@@ -21,5 +21,7 @@ set_target_properties(
 
 add_custom_target(proto_python ALL DEPENDS ${PROTO_PY})
 
+install(FILES ${PROTO_PY} DESTINATION pydsopp/storage/proto)
+
 target_link_libraries(proto_storage protobuf::libprotobuf)
 target_include_directories(proto_storage INTERFACE ${CMAKE_CURRENT_BINARY_DIR})

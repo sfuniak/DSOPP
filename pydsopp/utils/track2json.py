@@ -3,7 +3,7 @@ import argparse
 from ..track import Track, json_track_export
 from ..storage.track_storage import TrackStorage
 
-if __name__ == "__main__":
+def main() -> int:
     parser = argparse.ArgumentParser(description='Track to json exporter')
     parser.add_argument('--track',
                         dest='track',
@@ -20,3 +20,8 @@ if __name__ == "__main__":
     track = Track(track_storage)
 
     json_track_export(track, args.output)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

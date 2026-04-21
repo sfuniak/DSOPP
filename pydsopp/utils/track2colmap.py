@@ -10,7 +10,7 @@ def read_track(track_path):
     return Track(track_storage)
 
 
-if __name__ == "__main__":
+def main() -> int:
     parser = argparse.ArgumentParser(
         description='Track to colmap .txt format exporter')
     parser.add_argument(
@@ -33,3 +33,8 @@ if __name__ == "__main__":
 
     tracks = [read_track(track_path) for track_path in args.track]
     colmap_track_export(tracks, args.output, args.pose_mode)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
