@@ -2,6 +2,7 @@
 
 #include <string>
 #include <thread>
+#include <atomic>
 
 #include <gflags/gflags.h>
 #include <glog/logging.h>
@@ -81,6 +82,7 @@ int main(int argc, char *argv[]) {
 
   if (!dsopp) {
     LOG(ERROR) << "DSOPP instance was not created";
+    return 1;
   }
   auto saver = std::make_unique<dsopp::output::ProtobufExporter<dsopp::track::ActiveOdometryTrack, Motion>>(
       FLAGS_output_file_path, kSaveStride);
@@ -88,7 +90,6 @@ int main(int argc, char *argv[]) {
   dsopp->addTrackOutputInterface(*saver);
 
 #ifdef VISUALIZATION
-  std::thread runthread;
   auto visualizer = std::make_unique<dsopp::output::Visualizer>(1920, 1080);
   if (FLAGS_visualization) {
     const size_t kDebugImageWidth = 1280 / 3;
@@ -100,14 +101,6 @@ int main(int argc, char *argv[]) {
             ->createCameraOutputInterfaces(dsopp->agent().sensors().cameras(), kDebugImageWidth, kDebugImageHeight)
             .at(0));
     dsopp->addTextOutputInterface("status", visualizer->createTextOutputInterface("status"));
-
-    runthread = std::thread([&]() {
-      visualizer->init();
-
-      while (visualizer->running()) {
-        visualizer->render();
-      }
-    });
   }
 #endif
 
@@ -116,11 +109,26 @@ int main(int argc, char *argv[]) {
   const size_t number_of_threads = std::clamp(std::thread::hardware_concurrency(), 1u, kMaxNumberOfThreads);
   tbb::global_control tbb_thread_count(tbb::global_control::max_allowed_parallelism, number_of_threads - 1);
 
-  dsopp->run(number_of_threads - 1);
-
 #ifdef VISUALIZATION
-  if (runthread.joinable()) {
-    runthread.join();
+  if (FLAGS_visualization) {
+    std::atomic<bool> run_finished(false);
+    std::thread runthread([&]() {
+      dsopp->run(number_of_threads - 1);
+      run_finished.store(true, std::memory_order_release);
+    });
+
+    visualizer->init();
+    while (visualizer->running() && !run_finished.load(std::memory_order_acquire)) {
+      visualizer->render();
+    }
+
+    if (runthread.joinable()) {
+      runthread.join();
+    }
+    return 0;
   }
 #endif
+
+  dsopp->run(number_of_threads - 1);
+  return 0;
 }
