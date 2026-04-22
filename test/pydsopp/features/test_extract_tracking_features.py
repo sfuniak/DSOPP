@@ -5,10 +5,11 @@ sys.path.insert(0, "${PYDSOPP_DIR}")
 IMAGE_PATH = "${TEST_DATA_DIR}/pydsopp/features/image.png"
 MIN_FEATURES_NUMBER = 1000
 
-import cv2
+import numpy as np
+from PIL import Image
 from pydsopp.features import extract_tracking_features
 
-image = cv2.imread(IMAGE_PATH)
+image = np.array(Image.open(IMAGE_PATH).convert("RGB"))
 height, width, _ = image.shape
 
 features = extract_tracking_features(image)

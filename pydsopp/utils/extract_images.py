@@ -1,7 +1,7 @@
-import cv2
 from tqdm import tqdm
 import argparse
 from pathlib import Path
+from PIL import Image
 
 from ..track.track import Track
 from ..storage.track_storage import TrackStorage
@@ -37,7 +37,7 @@ def main() -> int:
     for frame_id, frame in tqdm(enumerate(track.frames),
                                 'Dumping keyframes',
                                 total=len(track.track.frames)):
-        cv2.imwrite(f'{path}/{frame_id}.jpg', frame.image())
+        Image.fromarray(frame.image()).save(f'{path}/{frame_id}.jpg')
     return 0
 
 

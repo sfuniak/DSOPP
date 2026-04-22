@@ -1,6 +1,7 @@
 import numpy as np
-import cv2
+from io import BytesIO
 from dataclasses import dataclass
+from PIL import Image
 
 
 @dataclass
@@ -51,6 +52,5 @@ class Frame:
         self.attached_frames = attached_frames
 
     def image(self):
-        return cv2.imdecode(
-            np.asarray(bytearray(self.image_buffer), dtype=np.uint8),
-            cv2.IMREAD_UNCHANGED)
+        image = Image.open(BytesIO(self.image_buffer)).convert("RGB")
+        return np.array(image)

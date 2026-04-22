@@ -8,5 +8,5 @@ PYBIND11_MODULE(_pydsopp, pydsopp) {
 
   auto features = pydsopp.def_submodule("features", "Features");
   features.def("extract_tracking_features", &dsopp::pydsopp::features::extract_tracking_features,
-               "Extracts tracking features from BGR image", pybind11::arg("image"));
+               "Extracts tracking features from RGB image", pybind11::arg("image"));
 }

@@ -1,10 +1,11 @@
 import argparse
 import numpy as np
 from pathlib import Path
-import cv2
 from tqdm import tqdm
 import json
 from math import atan, sqrt
+from PIL import Image
+from scipy.ndimage import laplace
 
 from ..track import Track
 from ..storage.track_storage import TrackStorage
@@ -17,7 +18,7 @@ def frame_image_name(frame):
 
 
 def variance_of_laplacian(image):
-    return cv2.Laplacian(image, cv2.CV_64F).var()
+    return laplace(image.astype(np.float64)).var()
 
 
 def translation_affine_transform(poses):
@@ -37,7 +38,7 @@ def translation_affine_transform(poses):
 
 
 def sharpness(image):
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    gray = np.array(Image.fromarray(image).convert('L'))
     fm = variance_of_laplacian(gray)
     return fm
 
@@ -97,9 +98,8 @@ def main() -> int:
                                 'Processing frames',
                                 total=len(track.track.frames)):
         image = frame.image()
-        image = cv2.resize(image, (image.shape[1], image.shape[0]))
         file_path = f'images/{frame_image_name(frame)}'
-        cv2.imwrite(args.output + '/' + file_path, image)
+        Image.fromarray(image).save(args.output + '/' + file_path)
 
         pose = odometry_poses[frame_id].matrix()
 

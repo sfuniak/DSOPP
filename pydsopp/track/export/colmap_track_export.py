@@ -1,9 +1,9 @@
 from tqdm import tqdm
 import numpy as np
-import cv2
 from pathlib import Path
 from scipy.spatial import cKDTree
 from dataclasses import dataclass
+from PIL import Image
 
 from ..camera_calibration import Pinhole
 
@@ -93,8 +93,8 @@ def image_name(track_i, frame):
 
 def dump_images(track_i, track, image_path):
     for frame in tqdm(track.frames, "Dumping keyframe images"):
-        cv2.imwrite(f"{image_path}/{image_name(track_i, frame)}",
-                    frame.image())
+        Image.fromarray(frame.image()).save(
+            f"{image_path}/{image_name(track_i, frame)}")
 
 
 def images_txt(frames, filename):

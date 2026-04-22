@@ -112,7 +112,7 @@ class Track:
             for landmark in frame.landmarks:
                 color = image[int(landmark.projection[1]),
                               int(landmark.projection[0])]
-                frame_colors.append(color.tolist()[::-1])
+                frame_colors.append(color.tolist())
             colors.append(frame_colors)
 
         return colors

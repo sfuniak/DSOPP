@@ -15,7 +15,7 @@ std::vector<std::pair<dsopp::Precision, dsopp::Precision>> extract_tracking_feat
                       const_cast<uchar *>(image_array.data()));
 
   cv::Mat image_gray;
-  cv::cvtColor(image, image_gray, cv::COLOR_BGR2GRAY);
+  cv::cvtColor(image, image_gray, cv::COLOR_RGB2GRAY);
 
   dsopp::sensors::calibration::CameraMask camera_mask(image_gray.rows, image_gray.cols);
   dsopp::features::SobelTrackingFeaturesExtractor tracking_features_extractor;
