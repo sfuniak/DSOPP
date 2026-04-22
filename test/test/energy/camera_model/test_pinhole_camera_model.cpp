@@ -87,8 +87,8 @@ TEST_F(testPinholeCamera, generalEpipolarLine) {
 
     // check that if the epipolar_line == nullptr, no point is reprojected
     if (epipolar_line.empty()) {
-      for (Precision i = 0; i < 1e4; i++) {
-        Precision idepth = i / 1e2_p;
+      for (Precision i = 0; i < 1e6; i++) {
+        Precision idepth = i / 1e3_p;
         Eigen::Vector2<Precision> x;
         ASSERT_FALSE(reprojector.reproject(observed_point, idepth, x)) << idepth << " : " << x.transpose();
       }
@@ -96,8 +96,8 @@ TEST_F(testPinholeCamera, generalEpipolarLine) {
     }
     // test that there is no empty epipolar lines
     size_t counter = 1;
-    for (Precision i = 0; i < 1e4; i++) {
-      Precision idepth = i / 1e2_p;
+    for (Precision i = 0; i < 1e6; i++) {
+      Precision idepth = i / 1e3_p;
       Eigen::Vector2<Precision> x;
       if (reprojector.reproject(observed_point, idepth, x)) {
         counter++;
@@ -135,8 +135,8 @@ TEST_F(testPinholeCamera, generalEpipolarLine) {
         ASSERT_TRUE((x - point.projection).norm() < 1e-13);
       }
     }
-    for (Precision i = 0; i < 1e4; i++) {
-      Precision idepth = i / 1e2_p;
+    for (Precision i = 0; i < 1e6; i++) {
+      Precision idepth = i / 1e3_p;
       Eigen::Vector2<Precision> x;
       if (reprojector.reproject(observed_point, idepth, x)) {
         ASSERT_TRUE(idepth >= min_id - 1e-1 and idepth <= max_id + 1e1)
