@@ -1,38 +1,11 @@
 find_package(OpenCV REQUIRED COMPONENTS
              core
-             flann
-             imgproc
-             intensity_transform
-             ml
-             photo
-             plot
-             quality
-             reg
-             surface_matching
-             alphamat
              features2d
-             fuzzy
-             hfs
-             img_hash
-             imgcodecs
-             saliency
-             videoio
-             calib3d
              highgui
-             objdetect
-             rapid
-             shape
+             imgcodecs
+             imgproc
              video
-             videostab
-             ximgproc
-             bgsegm
-             ccalib
-             dpm
-             optflow
-             stitching
-             superres
-             tracking
-             stereo)
+             videoio)
 
 dsopp_define_interface_target(opencv)
 set_target_properties(opencv PROPERTIES
