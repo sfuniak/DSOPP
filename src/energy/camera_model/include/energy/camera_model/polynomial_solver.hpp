@@ -2,6 +2,7 @@
 #define DSOPP_ENERGY_CAMERA_MODELS_POLYNOMIAL_SOLVER_HPP_
 
 #include <Eigen/Dense>
+#include <cmath>
 
 #include "common/settings.hpp"
 
@@ -14,6 +15,7 @@ Scalar minimalPositiveRoot(Eigen::VectorX<Scalar> polynomial) {
   polynomial /= polynomial.norm();
 
   long n = polynomial.rows() - 1;
+  using std::abs;
   while (abs(polynomial[n]) < Scalar(kEps)) {
     n--;
   }

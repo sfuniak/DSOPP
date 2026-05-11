@@ -34,7 +34,7 @@ T minimalPositiveRoot(const Eigen::Matrix<T, -1, 1> &polynomial) {
 
   for (int i = 0; i < lambda.rows(); ++i) {
     auto l = lambda[i];
-
+    using std::abs;
     if (abs(l.imag()) > Eigen::NumTraits<T>::epsilon() * abs(l.real()) || l.real() < T(0.0)) continue;
     ans = std::min(ans, l.real());
   }

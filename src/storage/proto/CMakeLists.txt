@@ -7,7 +7,7 @@ file(GLOB PROTO_FILES_DEPENDENCIES "${CMAKE_CURRENT_SOURCE_DIR}/schema/*.proto")
 set(protobuf_MODULE_COMPATIBLE
     TRUE
     CACHE BOOL "" FORCE)
-find_package(Protobuf REQUIRED CONFIG)
+find_package(Protobuf REQUIRED)
 include_directories(${PROTOBUF_INCLUDE_DIRS})
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})

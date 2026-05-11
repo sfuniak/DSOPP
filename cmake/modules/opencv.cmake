@@ -24,14 +24,11 @@ find_package(OpenCV REQUIRED COMPONENTS
              shape
              video
              videostab
-             xfeatures2d
              ximgproc
              bgsegm
              ccalib
              dpm
-             gapi
              optflow
-             sfm
              stitching
              superres
              tracking

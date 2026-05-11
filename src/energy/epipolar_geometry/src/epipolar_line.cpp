@@ -1,5 +1,8 @@
 #include "energy/epipolar_geometry/epipolar_line.hpp"
 
+#include <algorithm>
+#include <cmath>
+
 namespace dsopp {
 namespace energy {
 namespace epipolar_geometry {
@@ -23,7 +26,7 @@ EpipolarLine::EpipolarLinePoint EpipolarLine::shift(size_t idx, Precision step) 
     step /= ((points[idx - 1].projection - points[idx + 1].projection) / 2).norm();
   }
 
-  int idx_step = static_cast<int>(round(step));
+  int idx_step = static_cast<int>(std::round(step));
 
   Precision subpixel_shift = step - static_cast<Precision>(idx_step);
 
@@ -49,7 +52,7 @@ EpipolarLine::EpipolarLinePoint EpipolarLine::shift(size_t idx, Precision step) 
   }
 
   int neighbour_idx_shift = subpixel_shift > 0 ? 1 : -1;
-  subpixel_shift = abs(subpixel_shift);
+  subpixel_shift = std::abs(subpixel_shift);
 
   auto pt1 = points[static_cast<size_t>(idx_signed)];
   auto pt2 = points[static_cast<size_t>(idx_signed + neighbour_idx_shift)];

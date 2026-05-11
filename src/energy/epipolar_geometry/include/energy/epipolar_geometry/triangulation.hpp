@@ -60,7 +60,7 @@ Eigen::Vector3<Scalar> triangulation(const std::vector<Eigen::Vector3<Scalar>> &
     auto Ai = t_agent_world - vector * vector.transpose() * t_agent_world;
     A += Ai.transpose() * Ai;
   }
-  return A.template jacobiSvd<Eigen::ComputeFullV>().matrixV().col(3).hnormalized();
+  return A.jacobiSvd(Eigen::ComputeFullV).matrixV().col(3).hnormalized();
 }
 
 }  // namespace dsopp::energy::epipolar_geometry

@@ -103,6 +103,7 @@ class IOSCamera : public CameraModelBase {
   template <typename Scalar>
   bool project_internal(const Vec<Scalar, 3> &ray_, Vec<Scalar, 2> &point,
                         Eigen::Matrix<Scalar, 2, 3> *J = nullptr) const {
+    using std::abs;
     if (abs(ray_(2)) < Scalar(1e-12)) return false;
 
     Vec<Scalar, 2> ray = ray_.hnormalized();

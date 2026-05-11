@@ -4,7 +4,6 @@
 #include <memory>
 #include <string>
 
-#include <GL/glew.h>
 #include <pangolin/pangolin.h>
 #include <pangolin/var/varvaluegeneric.h>
 
