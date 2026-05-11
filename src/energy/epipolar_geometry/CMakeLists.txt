@@ -7,6 +7,7 @@ target_include_directories(
   epipolar_geometry
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
          $<INSTALL_INTERFACE:include/dsopp>)
+target_compile_definitions(epipolar_geometry PUBLIC EIGEN_NO_DEPRECATED_WARNING)
 
 target_link_libraries(epipolar_geometry PUBLIC camera_projector settings)
 target_link_libraries(epipolar_geometry PRIVATE glog)

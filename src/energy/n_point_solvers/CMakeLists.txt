@@ -5,6 +5,7 @@ target_include_directories(
                          $<INSTALL_INTERFACE:include/dsopp>)
 
 target_include_directories(n_point_solvers PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_compile_definitions(n_point_solvers PRIVATE EIGEN_NO_DEPRECATED_WARNING)
 
 target_link_libraries(n_point_solvers PUBLIC eigen epipolar_geometry
                                              motion_model)
